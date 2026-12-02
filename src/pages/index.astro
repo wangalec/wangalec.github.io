@@ -4,5 +4,14 @@ import Base from '../layouts/Base.astro';
 
 <Base>
 	<h1>Alec Wang</h1>
-	<p><a href="/30-days/">30 days of music</a></p>
+	<ul class="links">
+		<li><a href="/30-days/">30 days of music</a></li>
+		<li><a href="https://github.com/wangalec">github</a></li>
+		<li><a href="https://www.linkedin.com/in/wangalecr/">linkedin</a></li>
+	</ul>
 </Base>
+
+<style>
+	.links { list-style: none; padding: 0; margin: 1rem 0 0; }
+	.links li { padding: 0.15rem 0; }
+</style>
