@@ -17,9 +17,13 @@ const fullTitle = title ? `${title} · Alec Wang` : 'Alec Wang';
 		<title>{fullTitle}</title>
 	</head>
 	<body>
-		<header>
-			<a href="/" class="name">alec wang</a>
-		</header>
+		{
+			Astro.url.pathname !== '/' && (
+				<header>
+					<a href="/" class="name">alec wang</a>
+				</header>
+			)
+		}
 		<main>
 			<slot />
 		</main>

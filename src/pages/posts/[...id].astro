@@ -23,5 +23,5 @@ const { title, date, day, video, description } = post.data;
 		<Content />
 	</article>
 	<hr />
-	<a href="/" class="muted">← all posts</a>
+	{day ? <a href="/30-days/" class="muted">← 30 days of music</a> : <a href="/" class="muted">← home</a>}
 </Base>
