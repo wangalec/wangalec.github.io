@@ -44,6 +44,8 @@ APT. moves the chorus to the front, before the first verse. Basically the same t
 
 The beat traces back to "Mickey" by Toni Basil, which was a cover of "Kitty" by a British band called Racey.
 
+<iframe class="yt" width="356" height="200" src="https://www.youtube-nocookie.com/embed/0aqLwHP4y6Q?start=0&end=15" title="Toni Basil - Mickey (0:00 to 0:15)" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
 Here's the pattern:
 
 ```

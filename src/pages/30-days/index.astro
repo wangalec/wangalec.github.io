@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getPosts, formatDate } from '../../lib/posts';
-import '../../styles/lofi.css';
+import '../../styles/post.css';
 
 const posts = (await getPosts()).filter((p) => p.data.day);
 ---
 
-<Base title="30 days of music" theme="lofi">
-	<h1>30 days of music <span class="count">{posts.length}/30</span></h1>
+<Base title="30 days of music">
+	<h1>30 days of music <span class="muted">{posts.length}/30</span></h1>
 
 	<ul class="log">
 		{

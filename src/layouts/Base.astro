@@ -2,10 +2,8 @@
 interface Props {
 	title?: string;
 	description?: string;
-	/** "lofi" = the handmade look used by the 30 days pages */
-	theme?: 'plain' | 'lofi';
 }
-const { title, description = 'Alec Wang', theme = 'plain' } = Astro.props;
+const { title, description = 'Alec Wang' } = Astro.props;
 const fullTitle = title ? `${title} · Alec Wang` : 'Alec Wang';
 ---
 
@@ -18,7 +16,7 @@ const fullTitle = title ? `${title} · Alec Wang` : 'Alec Wang';
 		<meta name="description" content={description} />
 		<title>{fullTitle}</title>
 	</head>
-	<body class={theme}>
+	<body>
 		<header>
 			<a href="/" class="name">alec wang</a>
 			<nav>
@@ -39,23 +37,15 @@ const fullTitle = title ? `${title} · Alec Wang` : 'Alec Wang';
 
 <style is:global>
 	:root {
-		--bg: #ffffff;
-		--fg: #111111;
-		--muted: #777777;
-		--line: #e6e6e6;
-		--accent: #111111;
+		/* warm cream paper color, always (no dark mode) */
+		--bg: #f5efe3;
+		--fg: #2a2724;
+		--muted: #7d746a;
+		--line: #d9cfbf;
+		--accent: #2a2724;
 		--sans: ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
 		--mono: ui-monospace, 'SF Mono', Menlo, monospace;
-		color-scheme: light dark;
-	}
-	@media (prefers-color-scheme: dark) {
-		:root {
-			--bg: #111111;
-			--fg: #eeeeee;
-			--muted: #8a8a8a;
-			--line: #262626;
-			--accent: #eeeeee;
-		}
+		color-scheme: light;
 	}
 	* { box-sizing: border-box; }
 	html { background: var(--bg); color: var(--fg); }
