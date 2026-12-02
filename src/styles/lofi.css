@@ -1,6 +1,5 @@
 /* Handmade / lo-fi look for the 30 days of music pages. Everything is scoped to body.lofi. */
-@import '@fontsource/caveat/500.css';
-@import '@fontsource/caveat/700.css';
+@import '@fontsource/patrick-hand';
 
 html:has(body.lofi) {
 	--bg: #f5efe3;
@@ -9,18 +8,16 @@ html:has(body.lofi) {
 	--line: #d9cfbf;
 	--accent: #2a2724;
 	--marker: rgba(255, 214, 64, 0.75);
-	--hand: 'Caveat', 'Bradley Hand', cursive;
+	--hand: 'Patrick Hand', 'Bradley Hand', cursive;
 	color-scheme: light;
 	background-color: var(--bg);
 	/* faint paper grain */
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .lofi h1 {
-	font: 700 2.8rem/1 var(--hand);
+	font: 400 2.6rem/1.1 var(--hand);
 	margin: 0 0 0.75rem;
-	transform: rotate(-1.5deg);
-	transform-origin: left;
 }
 .lofi h1 .count {
 	font-size: 1.6rem;
@@ -28,7 +25,7 @@ html:has(body.lofi) {
 	margin-left: 0.4rem;
 }
 .lofi h2 {
-	font: 700 1.9rem/1 var(--hand);
+	font: 400 1.8rem/1.1 var(--hand);
 	margin: 3rem 0 1rem;
 }
 .lofi .hl {
@@ -72,3 +69,54 @@ html:has(body.lofi) {
 }
 .lofi .taped::before { left: 18px; transform: rotate(-6deg); }
 .lofi .taped::after { right: 18px; transform: rotate(5deg); }
+
+/* small YouTube embeds (356x200 = smallest allowed size, 16:9) and audio clips */
+.lofi iframe.yt {
+	display: block;
+	width: 356px;
+	max-width: 100%;
+	height: 200px;
+	border: 0;
+	border-radius: 6px;
+	margin: 1rem 0;
+	background: #000;
+}
+.lofi audio.clip {
+	display: block;
+	width: 100%;
+	margin: 0.75rem 0 1.25rem;
+}
+.lofi .todo {
+	font-family: var(--hand);
+	font-size: 1.2rem;
+	color: var(--muted);
+	border: 2px dashed var(--line);
+	border-radius: 6px;
+	padding: 0.6rem 1rem;
+	text-align: center;
+}
+
+/* small "listen at 0:31" links instead of full video embeds */
+.lofi a.listen {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.2rem 0.75rem;
+	border: 1.5px solid var(--fg);
+	border-radius: 999px;
+	font-size: 0.85rem;
+	text-decoration: none;
+	color: var(--fg);
+	background: rgba(255, 255, 255, 0.35);
+}
+.lofi a.listen:hover { background: var(--marker); color: var(--fg); }
+.lofi pre {
+	background: rgba(255, 255, 255, 0.45) !important;
+	color: var(--fg) !important;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	padding: 0.8rem 1rem;
+	font-size: 0.85rem;
+	overflow-x: auto;
+}
+.lofi pre span { color: inherit !important; }

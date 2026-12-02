@@ -36,7 +36,7 @@ fi
 
 cat > "$post" <<MD
 ---
-title: "December music, day $day"
+title: "30 days of music: day $day"
 date: $(date +%F)
 day: $day
 ${video:+video: "$video"}
