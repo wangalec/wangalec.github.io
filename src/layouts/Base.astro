@@ -1,0 +1,72 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+const { title, description = 'Alec Wang — notes, music, things I am bad at (for now).' } = Astro.props;
+const fullTitle = title ? `${title} · Alec Wang` : 'Alec Wang';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{fullTitle}</title>
+	</head>
+	<body>
+		<header>
+			<a href="/" class="name">alec wang</a>
+		</header>
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg: #fbfaf7;
+		--fg: #1d1c1a;
+		--muted: #6f6b64;
+		--line: #e4e0d8;
+		--accent: #c2410c;
+		color-scheme: light dark;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #151413;
+			--fg: #ebe8e2;
+			--muted: #9a958c;
+			--line: #2e2c29;
+			--accent: #fb923c;
+		}
+	}
+	* { box-sizing: border-box; }
+	html { background: var(--bg); color: var(--fg); }
+	body {
+		margin: 0 auto;
+		max-width: 40rem;
+		padding: 3rem 1.25rem 5rem;
+		font: 17px/1.65 ui-serif, Georgia, 'Times New Roman', serif;
+	}
+	header { margin-bottom: 3rem; }
+	.name {
+		font: 600 0.95rem/1 ui-monospace, 'SF Mono', Menlo, monospace;
+		color: var(--fg);
+		text-decoration: none;
+		letter-spacing: 0.02em;
+	}
+	h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+	h1 { font-size: 1.75rem; margin: 0 0 0.25rem; }
+	h2 { font-size: 1.15rem; margin-top: 2.5rem; }
+	a { color: var(--fg); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+	a:hover { color: var(--accent); }
+	.meta, .muted { color: var(--muted); font-size: 0.9rem; }
+	.mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+	video { width: 100%; border-radius: 6px; background: #000; margin: 1.5rem 0; }
+	hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+	blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--muted); }
+</style>

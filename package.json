@@ -1,0 +1,15 @@
+{
+  "name": "wangalec.github.io",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "day": "bash scripts/new-day.sh"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}
