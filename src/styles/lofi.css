@@ -1,0 +1,74 @@
+/* Handmade / lo-fi look for the 30 days of music pages. Everything is scoped to body.lofi. */
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
+
+html:has(body.lofi) {
+	--bg: #f5efe3;
+	--fg: #2a2724;
+	--muted: #7d746a;
+	--line: #d9cfbf;
+	--accent: #2a2724;
+	--marker: rgba(255, 214, 64, 0.75);
+	--hand: 'Caveat', 'Bradley Hand', cursive;
+	color-scheme: light;
+	background-color: var(--bg);
+	/* faint paper grain */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.lofi h1 {
+	font: 700 2.8rem/1 var(--hand);
+	margin: 0 0 0.75rem;
+	transform: rotate(-1.5deg);
+	transform-origin: left;
+}
+.lofi h1 .count {
+	font-size: 1.6rem;
+	color: var(--muted);
+	margin-left: 0.4rem;
+}
+.lofi h2 {
+	font: 700 1.9rem/1 var(--hand);
+	margin: 3rem 0 1rem;
+}
+.lofi .hl {
+	background: linear-gradient(100deg, transparent 2%, var(--marker) 4%, var(--marker) 94%, transparent 97%);
+	background-size: 100% 55%;
+	background-position: 0 80%;
+	background-repeat: no-repeat;
+	padding: 0 0.2em;
+}
+.lofi .hand {
+	font-family: var(--hand);
+	font-size: 1.3em;
+	line-height: 1;
+}
+
+/* hand-drawn boxes */
+.lofi .sketch {
+	border: 2px solid var(--fg);
+	border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* video taped to the page */
+.lofi .taped {
+	position: relative;
+	margin: 2rem 0;
+	padding: 8px;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	transform: rotate(-0.6deg);
+}
+.lofi .taped video { margin: 0; border-radius: 0; display: block; }
+.lofi .taped::before,
+.lofi .taped::after {
+	content: '';
+	position: absolute;
+	top: -12px;
+	width: 90px;
+	height: 26px;
+	background: rgba(235, 225, 200, 0.85);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.lofi .taped::before { left: 18px; transform: rotate(-6deg); }
+.lofi .taped::after { right: 18px; transform: rotate(5deg); }

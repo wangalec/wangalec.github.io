@@ -1,46 +1,53 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getPosts, formatDate } from '../../lib/posts';
+import '../../styles/lofi.css';
 
 const posts = (await getPosts()).filter((p) => p.data.day);
 const byDay = new Map(posts.map((p) => [p.data.day!, p]));
 const done = byDay.size;
 const days = Array.from({ length: 30 }, (_, i) => i + 1);
+// small, fixed "hand placed" wobble per cell
+const tilt = (d: number) => (((d * 37) % 7) - 3) * 0.6;
 ---
 
-<Base title="30 days of music">
-	<section class="challenge">
-		<h1>30 days of music <span class="muted mono">{done}/30</span></h1>
-		<p class="muted">
-			December 2026: one track and a few notes every day, made in a real DAW. Don't miss twice in a row.
-		</p>
-		<ol class="grid">
-			{
-				days.map((d) => {
-					const post = byDay.get(d);
-					return (
-						<li>
-							{post ? (
-								<a href={`/posts/${post.id}/`} class="cell done" title={post.data.title}>
-									{d}
-								</a>
-							) : (
-								<span class="cell">{d}</span>
-							)}
-						</li>
-					);
-				})
-			}
-		</ol>
-	</section>
+<Base title="30 days of music" theme="lofi">
+	<h1>30 days of music <span class="count">{done}/30</span></h1>
+	<p>
+		December 2026. One track and a few notes every day, made in a real DAW.
+		<span class="hl">Don't miss twice in a row.</span>
+	</p>
 
-	<h2>Days</h2>
-	<ul class="posts">
+	<ol class="grid">
+		{
+			days.map((d) => {
+				const post = byDay.get(d);
+				const style = `transform: rotate(${tilt(d)}deg)`;
+				return (
+					<li>
+						{post ? (
+							<a href={`/posts/${post.id}/`} class="cell sketch done" style={style} title={post.data.title}>
+								{d}
+							</a>
+						) : (
+							<span class="cell sketch" style={style}>
+								{d}
+							</span>
+						)}
+					</li>
+				);
+			})
+		}
+	</ol>
+
+	<h2>the log</h2>
+	<ul class="log">
 		{
 			posts.map((p) => (
 				<li>
-					<span class="meta mono">{formatDate(p.data.date)}</span>
+					<span class="hand">day {p.data.day}</span>
 					<a href={`/posts/${p.id}/`}>{p.data.title}</a>
+					<span class="muted">{formatDate(p.data.date)}</span>
 				</li>
 			))
 		}
@@ -51,28 +58,29 @@ const days = Array.from({ length: 30 }, (_, i) => i + 1);
 	.grid {
 		list-style: none;
 		padding: 0;
+		margin: 2.5rem 0 0;
 		display: grid;
-		grid-template-columns: repeat(10, 1fr);
-		gap: 6px;
+		grid-template-columns: repeat(6, 1fr);
+		gap: 12px;
 	}
 	.cell {
 		display: grid;
 		place-items: center;
 		aspect-ratio: 1;
-		border: 1px solid var(--line);
-		border-radius: 4px;
-		font: 0.75rem ui-monospace, 'SF Mono', Menlo, monospace;
+		font: 500 1.5rem/1 var(--hand);
 		color: var(--muted);
 		text-decoration: none;
+		border-color: var(--line);
 	}
 	.cell.done {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: var(--bg);
-		font-weight: 600;
+		color: var(--fg);
+		font-weight: 700;
+		border-color: var(--fg);
+		background: var(--marker);
 	}
-	.cell.done:hover { opacity: 0.85; color: var(--bg); }
-	.posts { list-style: none; padding: 0; }
-	.posts li { display: flex; gap: 1rem; padding: 0.3rem 0; align-items: baseline; }
-	.posts .meta { flex: none; }
+	.cell.done:hover { color: var(--fg); filter: brightness(0.95); }
+	.log { list-style: none; padding: 0; }
+	.log li { display: flex; gap: 1rem; align-items: baseline; padding: 0.3rem 0; }
+	.log .hand { flex: none; width: 3.5rem; }
+	.log .muted { margin-left: auto; }
 </style>

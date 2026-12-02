@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getPosts, formatDate } from '../../lib/posts';
+import '../../styles/lofi.css';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
@@ -13,13 +14,19 @@ const { Content } = await render(post);
 const { title, date, day, video, description } = post.data;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} theme={day ? 'lofi' : 'plain'}>
 	<article>
 		<h1>{title}</h1>
-		<p class="meta mono">
+		<p class="meta">
 			{formatDate(date)}{day && ` · day ${day}/30`}
 		</p>
-		{video && <video src={video} controls preload="metadata" playsinline />}
+		{
+			video && (
+				<div class="taped">
+					<video src={video} controls preload="metadata" playsinline />
+				</div>
+			)
+		}
 		<Content />
 	</article>
 	<hr />
