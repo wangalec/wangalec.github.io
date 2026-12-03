@@ -13,6 +13,7 @@ iframe.yt {
 	margin: 1rem 0;
 }
 audio.clip { display: block; width: 100%; margin: 0.75rem 0 1.25rem; }
+article img { display: block; max-width: 100%; height: auto; margin: 1rem 0 1.5rem; }
 
 pre {
 	background: transparent !important;
